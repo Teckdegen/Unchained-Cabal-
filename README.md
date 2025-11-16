@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Telegram Bot - Private Group Access
 
-## Getting Started
+A Telegram bot that verifies users via email and wallet address before granting access to a private group.
 
-First, run the development server:
+## Setup
 
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create a `.env` file based on `.env.example`:
+```bash
+cp .env.example .env
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Fill in your environment variables:
+- `BOT_TOKEN`: Your Telegram bot token from @BotFather
+- `GROUP_ID`: Your Telegram group ID (numeric)
+- `SUPABASE_URL`: Your Supabase project URL
+- `SUPABASE_KEY`: Your Supabase anon key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase Table Structure
 
-## Learn More
+Make sure you have a `users` table with the following columns:
+- `email` (text) - User's email address
+- `wallet` (text) - User's wallet address
+- `joined` (boolean) - Whether the user has already joined (default: false)
 
-To learn more about Next.js, take a look at the following resources:
+## Running the Bot
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Development mode (with auto-reload):
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Production mode:
+```bash
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+## How It Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. User sends `/start` command
+2. Bot asks for registered email
+3. Bot verifies email exists in Supabase and `joined` is false
+4. Bot asks for wallet address
+5. Bot verifies wallet matches the email in Supabase
+6. Bot generates a one-time invite link
+7. Bot sets `joined` to true in Supabase
+8. Bot sends the invite link to the user

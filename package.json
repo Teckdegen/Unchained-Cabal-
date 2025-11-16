@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "populate": "tsx scripts/populate-users.ts",
+    "debug": "tsx scripts/debug-users.ts"
   },
   "dependencies": {
     "node-telegram-bot-api": "^0.66.0",
